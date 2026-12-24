@@ -3,7 +3,11 @@
 [ext_resource type="Script" uid="uid://dwvlcsxdrm03l" path="res://game.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://cygtqanamu68e" path="res://level/level.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://dsqy8lxrpip13" path="res://player/player.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://dw42tvkw71q6c" path="res://level/props/bush_1.webp" id="4_c0k48"]
 [ext_resource type="PackedScene" uid="uid://nhpj5cy87771" path="res://gui/pause_menu_singleplayer.tscn" id="4_x6l06"]
+[ext_resource type="Texture2D" uid="uid://dxh02q4va7bck" path="res://level/props/flower_1.webp" id="5_hspmi"]
+[ext_resource type="Texture2D" uid="uid://cot0528c0dfd8" path="res://level/props/grass_1.webp" id="6_u2xgy"]
+[ext_resource type="Texture2D" uid="uid://hbjsqp1vx2l0" path="res://level/props/grass_2.webp" id="7_lf6ks"]
 
 [node name="Game" type="Node" unique_id=924924404]
 process_mode = 3
@@ -13,12 +17,36 @@ script = ExtResource("2")
 
 [node name="Player" parent="Level" unique_id=717387679 instance=ExtResource("4")]
 z_index = 3
-position = Vector2(90, 636.5)
+position = Vector2(130, 636.5)
 scale = Vector2(1, 1)
+
+[node name="Bush1" type="Sprite2D" parent="Level" unique_id=874866195]
+position = Vector2(168, 284.00003)
+scale = Vector2(1.5703123, 1.5156251)
+texture = ExtResource("4_c0k48")
+
+[node name="Flower1" type="Sprite2D" parent="Level" unique_id=755442962]
+position = Vector2(-109, 600)
+scale = Vector2(5.8125005, 4.593751)
+texture = ExtResource("5_hspmi")
+
+[node name="Grass1" type="Sprite2D" parent="Level" unique_id=2121758529]
+position = Vector2(267, 613)
+scale = Vector2(6.75, 2.78125)
+texture = ExtResource("6_u2xgy")
+
+[node name="Grass2" type="Sprite2D" parent="Level" unique_id=946341923]
+position = Vector2(459, 586)
+scale = Vector2(4.375, 2.65625)
+texture = ExtResource("7_lf6ks")
 
 [node name="InterfaceLayer" type="CanvasLayer" parent="." unique_id=837823649]
 layer = 100
 
 [node name="PauseMenu" parent="InterfaceLayer" unique_id=1388998718 instance=ExtResource("4_x6l06")]
+offset_left = 252.0
+offset_top = -31.0
+offset_right = -17.0
+offset_bottom = -31.0
 
 [connection signal="coin_collected" from="Level/Player" to="InterfaceLayer/PauseMenu" method="_on_coin_collected"]
